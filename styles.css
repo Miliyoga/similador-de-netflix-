@@ -1,0 +1,96 @@
+/* Netflix-inspired UI */
+:root {
+  /* Variables de colores para el tema oscuro de Netflix */
+  --bg: #141414; /* Color de fondo principal */
+  --panel-bg: rgba(20, 20, 20, 0.85); /* Fondo semi-transparente para tarjetas */
+  --text: #f3f3f3; /* Color de texto principal */
+  --text-muted: #b3b3b3; /* Color de texto secundario */
+  --accent: #ffffff; /* Color de acento (blanco suave) */
+  --border: rgba(0, 0, 0, 0.15); /* Color de bordes sutiles */
+}
+
+* {
+  box-sizing: border-box; /* Incluye padding y border en el ancho/alto total */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* Elimina márgenes por defecto */
+  min-height: 100vh; /* Altura mínima de viewport completo */
+  font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; /* Tipografía moderna */
+  color: var(--text); /* Color de texto heredado */
+  background: radial-gradient(circle at 20% 20%, #2b2b2b 0%, var(--bg) 60%); /* Gradiente radial para fondo */
+}
+
+main h1 {
+  margin: 0 0 2rem; /* Sin margen superior, 2rem inferior */
+  font-size: clamp(1.3rem, 2.5vw, 2rem); /* Tamaño responsivo */
+  color: var(--text); /* Color de texto */
+  letter-spacing: 0.03em; /* Espaciado entre letras */
+  text-transform: uppercase; /* Texto en mayúsculas */
+  text-align: center; /* Alineación centrada */
+}
+
+main {
+  width: min(760px, 95vw); /* Ancho máximo de 760px o 95% del viewport */
+  margin: 2rem auto; /* Centrado horizontal con margen vertical */
+  padding: 1rem; /* Espaciado interno */
+}
+
+.profiles {
+  display: grid; /* Layout de rejilla */
+  gap: 1rem; /* Espacio entre elementos */
+  justify-content: center; /* Centra los elementos horizontalmente */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 180px)); /* Columnas responsivas */
+}
+
+.profile {
+  width: 100%; /* Ancho completo del contenedor */
+  max-width: 180px; /* Ancho máximo */
+  background: var(--panel-bg); /* Fondo semi-transparente */
+  border: 1px solid var(--border); /* Borde sutil */
+  border-radius: 0.7rem; /* Bordes redondeados */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); /* Sombra para profundidad */
+  padding: 0.9rem; /* Espaciado interno */
+  text-align: center; /* Texto centrado */
+  transition: transform 0.25s ease, border-color 0.25s ease; /* Transiciones suaves */
+}
+
+.profile:hover,
+.profile:focus-visible {
+  transform: translateY(-3px) scale(1.01); /* Eleva y escala al hover */
+  border-color: rgba(255, 255, 255, 0.45); /* Borde más visible */
+}
+
+.profile img {
+  width: min(120px, 70%); /* Ancho máximo de 120px o 70% del contenedor */
+  max-width: 120px; /* Límite superior */
+  aspect-ratio: 1 / 1; /* Relación de aspecto cuadrada */
+  object-fit: cover; /* Cubre el área sin distorsión */
+  border-radius: 50%; /* Forma circular */
+  border: 3px solid transparent; /* Borde transparente inicial */
+  transition: border-color 0.25s ease; /* Transición del borde */
+}
+
+.profile:hover img,
+.profile:focus-visible img {
+  border-color: var(--accent); /* Borde rojo al hover */
+}
+
+.profile p {
+  margin: 0.85rem 0 0; /* Margen superior */
+  font-size: 1rem; /* Tamaño de fuente */
+  font-weight: 600; /* Peso de fuente seminegrita */
+  color: var(--text); /* Color de texto */
+}
+
+@media (max-width: 640px) {
+  /* Estilos para pantallas pequeñas */
+  main {
+    margin: 1rem auto; /* Margen reducido */
+  }
+
+  .profile {
+    padding: 0.75rem; /* Padding reducido */
+  }
+}
